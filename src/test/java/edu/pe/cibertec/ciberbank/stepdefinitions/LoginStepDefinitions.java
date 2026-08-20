@@ -60,9 +60,27 @@ public class LoginStepDefinitions {
     }
 
     @Entonces("debería ver el mensaje de error {string}")
-    public void deberia_ver_el_mensaje_de_error(String mensaje) {
-        theActorInTheSpotlight().should(
-                seeThat("el mensaje de error del login", TextoDe.el(LoginScreen.ERROR_LOGIN), is(mensaje))
-        );
+    public void deberiaVerElMensajeDeError(String mensaje) {
+
+        if (mensaje.equals("El usuario es obligatorio")) {
+
+            theActorInTheSpotlight().should(
+                    seeThat(
+                            "el error del usuario",
+                            TextoDe.el(LoginScreen.ERROR_USUARIO),
+                            is(mensaje)
+                    )
+            );
+
+        } else {
+
+            theActorInTheSpotlight().should(
+                    seeThat(
+                            "el mensaje de error del login",
+                            TextoDe.el(LoginScreen.ERROR_LOGIN),
+                            is(mensaje)
+                    )
+            );
+        }
     }
 }
